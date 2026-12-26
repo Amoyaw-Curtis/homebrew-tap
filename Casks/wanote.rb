@@ -2,7 +2,7 @@ cask "wanote" do
   arch arm: "aarch64", intel: "x64"
 
   version "0.1.0"
-  sha256 arm:   "1c56db82a08ff1c933218ea439c57017fc30d98a0fad37bd48c02d031c6f9ee1",
+  sha256 arm:   "688137e875b8aa8ca69aa4b70d7296879a4a78135e33d638a250fffa2d920c7f",
          intel: :no_check
 
   url "https://github.com/Amoyaw-Curtis/homebrew-tap/releases/download/v#{version}/WANote_#{version}_#{arch}.dmg"
