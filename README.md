@@ -8,11 +8,7 @@ Homebrew tap for **WANote**.
 brew install --cask Amoyaw-Curtis/tap/wanote
 ```
 
-If macOS Gatekeeper warns on first launch, run once:
-
-```bash
-xattr -cr /Applications/WANote.app
-```
+*(Quarantine attributes are cleared automatically via `postflight` during install/upgrade, so no manual `xattr` step is needed.)*
 
 ## Upgrade
 

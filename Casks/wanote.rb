@@ -12,8 +12,14 @@ cask "wanote" do
 
   app "WANote.app"
 
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-cr", "#{appdir}/WANote.app"]
+  end
+
   caveats <<~EOS
-    If macOS Gatekeeper warns on first launch, run:
+    Gatekeeper quarantine attributes are cleared automatically on install/upgrade.
+    If macOS still prompts on first launch, run:
       xattr -cr /Applications/WANote.app
   EOS
 
