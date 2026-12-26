@@ -1,15 +1,21 @@
 # homebrew-tap
 
-Homebrew tap for [WANote](https://github.com/Amoyaw-Curtis/amonote).
+Homebrew tap for **WANote**.
 
 ## Install
 
 ```bash
-brew install --cask --no-quarantine Amoyaw-Curtis/tap/wanote
+brew install --cask Amoyaw-Curtis/tap/wanote
+```
+
+If macOS Gatekeeper warns on first launch, run once:
+
+```bash
+xattr -cr /Applications/WANote.app
 ```
 
 ## Upgrade
 
 ```bash
-brew upgrade --cask --no-quarantine wanote
+brew upgrade --cask wanote
 ```
