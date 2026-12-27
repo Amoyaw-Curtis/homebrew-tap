@@ -14,16 +14,13 @@ cask "wanote" do
 
   app "WANote.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-cr", "#{appdir}/WANote.app"]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:           ["-cr", "{{appdir}}/WANote.app"],
+        writable_paths: ["WANote.app"],
+        writable_base:  :appdir,
+        must_succeed:   false
   end
-
-  caveats <<~EOS
-    Gatekeeper quarantine attributes are cleared automatically on install/upgrade.
-    If macOS still prompts on first launch, run:
-      xattr -cr /Applications/WANote.app
-  EOS
 
   zap trash: [
     "~/Library/Application Support/org.amonote.desktop",
@@ -31,4 +28,10 @@ cask "wanote" do
     "~/Library/Preferences/org.amonote.desktop.plist",
     "~/Library/WebKit/org.amonote.desktop",
   ]
+
+  caveats <<~EOS
+    Gatekeeper quarantine attributes are cleared automatically on install/upgrade.
+    If macOS still prompts on first launch, run:
+      xattr -cr /Applications/WANote.app
+  EOS
 end

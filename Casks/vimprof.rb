@@ -14,10 +14,13 @@ cask "vimprof" do
 
   app "VimProf.app"
 
-  caveats <<~EOS
-    If macOS prompts on first launch, run:
-      xattr -cr /Applications/VimProf.app
-  EOS
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:           ["-cr", "{{appdir}}/VimProf.app"],
+        writable_paths: ["VimProf.app"],
+        writable_base:  :appdir,
+        must_succeed:   false
+  end
 
   zap trash: [
     "~/Library/Application Support/com.amo.vimprof",
@@ -25,4 +28,10 @@ cask "vimprof" do
     "~/Library/Preferences/com.amo.vimprof.plist",
     "~/Library/WebKit/com.amo.vimprof",
   ]
+
+  caveats <<~EOS
+    Gatekeeper quarantine attributes are cleared automatically on install/upgrade.
+    If macOS still prompts on first launch, run:
+      xattr -cr /Applications/VimProf.app
+  EOS
 end
