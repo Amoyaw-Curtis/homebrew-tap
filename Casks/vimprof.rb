@@ -1,11 +1,32 @@
 cask "vimprof" do
-  version "0.1.0"
-  sha256 "04831af9967a347eff6bb44942b7dc515d93ad45220ce8aa10d69fbdc9954d7e"
+  arch arm: "aarch64", intel: "x64"
 
-  url "https://github.com/Amoyaw-Curtis/vimprof/releases/download/v#{version}/VimProf_#{version}_aarch64.dmg"
+  version "0.1.0"
+  sha256 arm:   "04831af9967a347eff6bb44942b7dc515d93ad45220ce8aa10d69fbdc9954d7e",
+         intel: :no_check
+
+  url "https://github.com/Amoyaw-Curtis/vimprof/releases/download/v#{version}/VimProf_#{version}_#{arch}.dmg"
   name "VimProf"
   desc "Interactive Vim mastery trainer for React, Vue, and Go"
   homepage "https://github.com/Amoyaw-Curtis/vimprof"
 
   app "VimProf.app"
+
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-cr", "#{appdir}/VimProf.app"]
+  end
+
+  caveats <<~EOS
+    Gatekeeper quarantine attributes are cleared automatically on install/upgrade.
+    If macOS still prompts on first launch, run:
+      xattr -cr /Applications/VimProf.app
+  EOS
+
+  zap trash: [
+    "~/Library/Application Support/com.amo.vimprof",
+    "~/Library/Caches/com.amo.vimprof",
+    "~/Library/Preferences/com.amo.vimprof.plist",
+    "~/Library/WebKit/com.amo.vimprof",
+  ]
 end
