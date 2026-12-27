@@ -10,7 +10,7 @@ cask "vimprof" do
   desc "Interactive Vim mastery trainer for React, Vue, and Go"
   homepage "https://github.com/Amoyaw-Curtis/vimprof"
 
-  depends_on macos: ">= :catalina"
+  depends_on :macos
 
   app "VimProf.app"
 
