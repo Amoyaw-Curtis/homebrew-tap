@@ -10,6 +10,8 @@ cask "wanote" do
   desc "Local-first markdown notes app with AI-assisted capture"
   homepage "https://github.com/Amoyaw-Curtis/homebrew-tap"
 
+  depends_on :macos
+
   app "WANote.app"
 
   postflight do
