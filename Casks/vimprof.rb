@@ -1,8 +1,8 @@
 cask "vimprof" do
   arch arm: "aarch64", intel: "x64"
 
-  version "0.3.0"
-  sha256 arm:   "cead80d992586e0c707a0da51ba896e6f8320eb0d2200102b24b6a1c30c491f8",
+  version "0.4.0"
+  sha256 arm:   "3c747406c32ff88112d5c1440335ded6dee34ce9f7548770830397e60d67e507",
          intel: :no_check
 
   url "https://github.com/Amoyaw-Curtis/homebrew-tap/releases/download/vimprof-v#{version}/VimProf_#{version}_#{arch}.dmg"
