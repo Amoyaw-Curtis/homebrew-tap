@@ -1,8 +1,8 @@
 cask "amopix" do
   arch arm: "aarch64", intel: "x64"
 
-  version "0.7.2"
-  sha256 arm:   "1dd33d834b1534786680126bbefe1104a35009e16c27e5db62415f922c9222d7",
+  version "0.7.3"
+  sha256 arm:   "eab802fcf4f1501a2b93a830519493d1e0274a06d9207acd64b348e61d59982b",
          intel: :no_check
 
   url "https://github.com/Amoyaw-Curtis/homebrew-tap/releases/download/amopix-v#{version}/AmoPix_#{version}_#{arch}.dmg"
